@@ -1,29 +1,32 @@
 # Colour
 
-Direction B, *Orchard at dusk* (`decisions.md`, 7 November 2026), with the dark theme's ground from reference 004 (8 November). Every value lives in `tokens.json`; this page says what each is for. The app reads them as CSS variables of the same names (`src/tokens.css`), and the `/brand` screen shows every swatch with its live ratio.
+Direction B, *Orchard at dusk* (`decisions.md`, 7 November 2026), with the dark theme's ground from reference 004 (8 November) and a lighter page and deeper green in the light theme (15 November). Every value lives in `tokens.json`; this page says what each is for. The app reads them as CSS variables of the same names (`src/tokens.css`), and the `/brand` screen shows every swatch with its live ratio.
 
 ## The idea
 
-Cool soil greys under a bright leaf green. Fig purple and pomegranate red are the two accents and mean the two crops, nothing else. In the dark theme the ground is deep green, not grey: dusk in the orchard. One colour per kind of diary entry, the same in both themes, so "the orange one" is always the pest count.
+A plain, near-white sheet for the page and a deep leaf green for text, links and buttons, with the brighter leaf green kept for the mark. Fig purple and pomegranate red are the two accents and mean the two crops, nothing else. In the dark theme the ground is deep green, not grey: dusk in the orchard. One colour per kind of diary entry, the same in both themes, so "the orange one" is always the pest count.
 
 ## Roles (the `theme` layer)
 
 | Token | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| `bg` | soil `#ECEDE8` | green `#051F20` | The page |
+| `bg` | sheet `#F9FAF5` | green `#051F20` | The page |
 | `surface` | white | `#0B2B26` | Cards, tiles, inputs, the pill bar's label plate |
 | `surface-2` | `#F4F5F1` | `#163832` | A quieter plate inside a card |
 | `ink` | `#16201B` | `#E6EBE7` | Text |
 | `muted` | `#5B6660` | `#8EB69B` | Secondary text, meta, hints (4.5:1 everywhere it sits) |
 | `line`, `line-soft` | `#6F7A73`, `#D7DAD3` | `#6E7A73`, `#235347` | Input borders (3:1); card and divider lines |
-| `primary`, `on-primary`, `primary-soft` | `#187640`, white, `#DAF1DE` | `#5FD68B`, `#051F20`, `#1B3A28` | Actions, links, the Log button; text on them; the soft tint |
-| `focus` | as `primary` | as `primary` | The 3 px focus ring |
+| `primary`, `on-primary`, `primary-soft` | `#005C2E`, white, `#DAF1DE` | `#5FD68B`, `#051F20`, `#1B3A28` | Actions, links, the Log button; text on them; the soft tint |
+| `primary-fill` | `#187640` | `#5FD68B` | The brighter leaf green; its light value is the mark's plate |
+| `focus` | `#187640` | as `primary` | The 3 px focus ring |
 | `hero` | as `ink` | as `ink` | The hero number |
 | `bar-fill`, `on-bar`, `bar-active` | `#16201B`, `#ECEDE8`, white 14 % | `#E6EBE7`, `#16201B`, black 8 % | The floating pill bar, its labels, the active tab |
 | `good`, `warn`, `bad` and their `-soft` | leaf, gold, red | lighter leaf, gold, red | Notices and badges, never alone (an icon goes with them) |
 | `fig`, `pom` and their `-soft` | `#6E3B63`, `#B3283E` | `#D8A6CC`, `#F0919F` | The two crops, and the stage and spray kinds |
-| `water`, `teal`, `orange`, `indigo`, `olive`, `brown`, `berry`, `slate`, `violet` and `-soft` | | | One per kind of entry (see below) |
+| `water`, `teal`, `orange`, `indigo`, `olive`, `brown`, `berry`, `slate`, `violet`, `grass` and `-soft` | | | One per kind of entry (see below) |
 | `viz-heat`, `viz-rain`, `viz-irr`, `viz-ink` | | | The chart series (3:1 on `surface`) |
+| `viz-picked`, `viz-expected` | leaf green, ochre | lighter leaf green, ochre | Kilograms picked and kilograms expected, side by side (3:1 on `surface`; expected is the quieter of the two) |
+| `map-outline`, `map-stamp` | `#C2410C`, `#2B5F9E` | the same | A block's outline, and where an entry was stamped, each over a white halo on the map |
 | `shadow`, `scrim`, `white`, `pin`, `map-link`, `bar` | | | Elevation, the plate behind a control on a photo, the pin's outline, the map credit, the browser chrome |
 
 ## One colour per kind of entry
@@ -36,7 +39,7 @@ Cool soil greys under a bright leaf green. Fig purple and pomegranate red are th
 | Irrigation | `water` | Crop estimate | `olive` |
 | Pruning | `teal` | Harvest | `brown` |
 | Pest count | `orange` | Day's pick | `berry` |
-| Lab result | `violet` | | |
+| Lab result | `violet` | Orchard work | `grass` |
 
 The kind's colour sits on the tile's edge and its icon, and fills the tile at the `-soft` tint; the text on a tint is always `ink` or `muted`. `src/styles.css` → `.k-…` sets `--hue` and `--fill` once; everything else reads those.
 
@@ -45,7 +48,7 @@ The kind's colour sits on the tile's edge and its icon, and fills the tile at th
 - Text is at least 4.5:1 on what it sits on; icons, edges and chart marks at least 3:1. Every pair is listed in `tokens.json` → `$extensions.feno.pairs` and `src/lib/tokens.test.ts` fails the build if one drops below its floor in either theme.
 - Never colour alone: a red notice has an alert icon, a chosen tab has a label, a chart has a table.
 - Never write a hex in `styles.css` or a component. Add a token, a pair, and run `npm run tokens`.
-- The mark's plate is `primary` of the light theme in both themes; the mark never changes with the theme (`logo.md`).
+- The mark's plate is `primary-fill` of the light theme in both themes; the mark never changes with the theme (`logo.md`).
 - Windows High Contrast drops every fill: the chosen state keeps a border and a line under the words (`styles.css` → forced colours).
 
 ## The pairs, as the test sees them
@@ -55,21 +58,24 @@ Generated by `npm run tokens` from `tokens.json`; do not edit by hand.
 <!-- pairs -->
 | Pair | Needs | Light | Dark |
 | --- | --- | --- | --- |
-| ink on bg | 4.5:1 | 14.20 | 14.23 |
+| ink on bg | 4.5:1 | 15.93 | 14.23 |
+| map-link on white | 4.5:1 | 7.41 | 7.41 |
+| map-outline on white | 3:1 | 5.18 | 5.18 |
+| map-stamp on white | 3:1 | 6.49 | 6.49 |
 | ink on surface | 4.5:1 | 16.71 | 12.54 |
 | ink on surface-2 | 4.5:1 | 15.26 | 10.57 |
-| muted on bg | 4.5:1 | 5.08 | 7.61 |
+| muted on bg | 4.5:1 | 5.70 | 7.61 |
 | muted on surface | 4.5:1 | 5.98 | 6.71 |
-| primary on bg | 4.5:1 | 4.82 | 9.38 |
-| primary on surface | 4.5:1 | 5.67 | 8.27 |
-| on-primary on primary | 4.5:1 | 5.67 | 9.38 |
-| primary on primary-soft | 4.5:1 | 4.76 | 6.82 |
+| primary on bg | 4.5:1 | 7.79 | 9.38 |
+| primary on surface | 4.5:1 | 8.17 | 8.27 |
+| on-primary on primary | 4.5:1 | 8.17 | 9.38 |
+| primary on primary-soft | 4.5:1 | 6.85 | 6.82 |
 | warn on warn-soft | 4.5:1 | 5.84 | 7.39 |
 | good on good-soft | 4.5:1 | 4.76 | 7.91 |
 | bad on bad-soft | 4.5:1 | 5.49 | 7.05 |
 | bad on surface | 4.5:1 | 6.57 | 6.80 |
 | line on surface | 3:1 | 4.46 | 3.38 |
-| focus on bg | 3:1 | 4.82 | 9.38 |
+| focus on bg | 3:1 | 5.40 | 9.38 |
 | water on water-soft | 3:1 | 5.42 | 7.04 |
 | teal on teal-soft | 3:1 | 5.01 | 7.56 |
 | orange on orange-soft | 3:1 | 4.22 | 6.99 |
@@ -81,11 +87,15 @@ Generated by `npm run tokens` from `tokens.json`; do not edit by hand.
 | violet on violet-soft | 3:1 | 6.09 | 7.24 |
 | fig on fig-soft | 3:1 | 6.85 | 7.21 |
 | pom on pom-soft | 3:1 | 5.20 | 6.66 |
+| on-primary on viz-picked | 4.5:1 | 5.67 | 5.72 |
+| viz-picked on surface-2 | 3:1 | 5.18 | 4.25 |
+| viz-picked on surface | 3:1 | 5.67 | 5.04 |
+| viz-expected on surface | 3:1 | 3.34 | 3.24 |
 | viz-heat on surface | 3:1 | 4.35 | 4.61 |
 | viz-rain on surface | 3:1 | 5.22 | 4.46 |
 | viz-irr on surface | 3:1 | 3.97 | 5.04 |
 | viz-ink on surface | 3:1 | 7.56 | 7.79 |
-| hero on bg | 4.5:1 | 14.20 | 14.23 |
+| hero on bg | 4.5:1 | 15.93 | 14.23 |
 | hero on surface | 4.5:1 | 16.71 | 12.54 |
 | on-bar on bar-fill | 4.5:1 | 14.20 | 13.85 |
 | muted on surface-2 | 4.5:1 | 5.46 | 5.66 |
@@ -99,6 +109,9 @@ Generated by `npm run tokens` from `tokens.json`; do not edit by hand.
 | muted on indigo-soft | 4.5:1 | 4.88 | 6.43 |
 | ink on olive-soft | 4.5:1 | 14.38 | 11.24 |
 | muted on olive-soft | 4.5:1 | 5.14 | 6.02 |
+| grass on grass-soft | 3:1 | 5.18 | 8.39 |
+| ink on grass-soft | 4.5:1 | 14.55 | 11.93 |
+| muted on grass-soft | 4.5:1 | 5.20 | 6.39 |
 | ink on brown-soft | 4.5:1 | 13.64 | 12.27 |
 | muted on brown-soft | 4.5:1 | 4.88 | 6.57 |
 | ink on berry-soft | 4.5:1 | 13.54 | 12.73 |
@@ -119,6 +132,9 @@ Generated by `npm run tokens` from `tokens.json`; do not edit by hand.
 | muted on bad-soft | 4.5:1 | 4.99 | 6.96 |
 | ink on good-soft | 4.5:1 | 14.02 | 11.80 |
 | muted on good-soft | 4.5:1 | 5.01 | 6.32 |
+| on-primary on primary-fill | 4.5:1 | 5.67 | 9.38 |
+| primary on surface-2 | 4.5:1 | 7.46 | 6.97 |
+| bad on surface-2 | 3:1 | 6.00 | 5.73 |
 <!-- /pairs -->
 
 ## Primitives

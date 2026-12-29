@@ -13,29 +13,34 @@ Both are latin subsets, which cover every letter Afrikaans uses (ê, ë, ô, û,
 
 ## The scale
 
-Set in `src/styles.css`; the body is 16 px and nothing on a screen a grower taps is smaller than 0.72 rem (the pill bar's labels).
+The sizes and weights are tokens since 16 November 2026 (`decisions.md`): `font.size` in `tokens.json`, in rem of the 16 px body, written to `src/tokens.css` as `--text-<name>`, and `font.weight` as `--weight-regular` (400), `--weight-semibold` (600) and `--weight-bold` (700). A size is named for where it is used, not for how big it is. Nothing on a screen a grower taps is smaller than `--text-bar` (the pill bar's labels).
 
-| Element | Size | Weight | Face | Notes |
-| --- | --- | --- | --- | --- |
-| Hero number | 2.6 rem | 700 | display | Letter-spacing −0.01 em, tabular figures; its unit at 1 rem beside it |
-| Weather temperature | 2.4 rem | 700 | display | |
-| h1 | 1.7 rem | 700 | display | Balanced wrapping, letter-spacing −0.01 em |
-| Tile and stat numbers | 1.5 rem | 700 | display | Tabular figures |
-| h2 | 1.15 rem | 700 | display | |
-| Wordmark in the header | 22 px tall | 800 | display (as an SVG) | `logo.md` |
-| h3, buttons, labels | 1 rem | 700 | body | Buttons 700, field labels 700 |
-| Body | 1 rem / 1.5 | 400 | body | Inputs 17 px, so iOS does not zoom |
-| Meta, hints | 0.9 / 0.88 rem | 400 to 600 | body | In `muted` |
-| Eyebrow | 0.78 rem | 700 | body | Upper case, letter-spacing 0.06 em |
-| Pill bar labels | 0.72 rem | 700 | body | |
+| Element | Token | Size | Weight | Face | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Hero number | `--text-hero` | 2.6 rem | bold | display | Letter-spacing −0.01 em, tabular figures; its unit at `--text-body` beside it |
+| Weather temperature | `--text-temperature` | 2.4 rem | bold | display | |
+| h1 | `--text-h1` | 1.7 rem | bold | display | Balanced wrapping, letter-spacing −0.01 em |
+| Tile and stat numbers | `--text-tile` | 1.5 rem | bold | display | Tabular figures |
+| h2 | `--text-h2` | 1.15 rem | bold | display | |
+| Wordmark in the header | | 22 px tall | 800 | display (as an SVG) | `logo.md` |
+| h3, buttons | `--text-body` | 1 rem | bold | body | Field labels are bold at 0.95 rem |
+| Body | `--text-body` | 1 rem / 1.5 | regular | body | Inputs 17 px, so iOS does not zoom |
+| Meta | `--text-meta` | 0.9 rem | regular | body | In `muted` |
+| Hints | `--text-hint` | 0.88 rem | regular | body | In `muted` |
+| Eyebrow | `--text-eyebrow` | 0.78 rem | bold | body | Upper case, letter-spacing 0.06 em |
+| Pill bar labels | `--text-bar` | 0.72 rem | bold | body | |
 
 ## Rules
 
-- Headings are 700 in the display face; nothing else is. Weight carries the hierarchy, not colour.
+- Headings are `--weight-bold` in the display face; nothing else is. Weight carries the hierarchy, not colour.
 - Numbers that line up (tables, stat rows, the hero) use tabular figures.
 - Afrikaans runs about 30 percent longer: a label is checked at 360 px in Afrikaans before it ships (`e2e/brand.spec.ts` does this for the pill bar).
 - No italics in the interface. Emphasis is 600 or 700 weight.
-- No text smaller than 0.72 rem, and that only on the bar. Legal text (the privacy policy) is body size.
+- No text smaller than `--text-bar` (0.72 rem), and that only on the bar. Legal text (the privacy policy) is body size.
+
+## Changing a size or a weight
+
+Change the value in `tokens.json` → `font.size` or `font.weight` and run `npm run tokens`. A new size is a new token named for its use, and a rule in `src/styles.css` must read it: the token test fails when a size or weight is defined and never used, or used and never defined.
 
 ## Changing a face
 

@@ -27,12 +27,12 @@ The direction, in one line: **a field notebook with Headspace polish.** Warmth a
 
 ## How it works
 
-Code is the master and Figma is the mirror. `tokens.json` has three layers: primitives (colour, font, space, radius, duration, easing), semantic values per theme (light and dark, the names the stylesheet uses) and component values only where a piece needs its own. A generator writes `tokens.css` and `figma-variables.json` from it; the app's stylesheet holds no raw values, and the build refuses a stale file.
+Code is the master and Figma is the mirror. `tokens.json` has three layers: primitives (colour, font with its sizes and weights, space, radius, duration, easing), semantic values per theme (light and dark, the names the stylesheet uses) and component values only where a piece needs its own. A generator writes `tokens.css` and `figma-variables.json` from it; the app's stylesheet holds no raw values, and the build refuses a stale file.
 
 Three tests guard the system on every change:
 
 - **Contrast.** Every text or icon pair the app relies on is listed with its floor (4.5:1 for text, 3:1 for icons and edges, WCAG 2.1 AA). The build fails when a pair drops below its floor in either theme.
-- **No orphans.** A token defined and unused, or used and undefined, fails the build.
+- **No orphans.** A colour, type size or weight defined and unused, or used and undefined, fails the build.
 - **Accessibility.** A `/brand` screen inside the app shows every piece in every state, both themes, both languages, so axe checks all of it in CI.
 
 ## The pieces
@@ -69,7 +69,7 @@ A Figma file mirrors the tokens as variables and the components pushed from code
 
 ## Reading the brand book here
 
-The brand book is copied from the app's repository, where it lives beside the code. Paths it names, such as `src/tokens.css`, `scripts/tokens.mjs` or `brand/references/001`, are in that private repository; the reference screenshots stay there because they are other people's work.
+The brand book is copied from the app's repository, where it lives beside the code. The tokens and pages here cover what is live in the app. Paths they name, such as `src/tokens.css`, `scripts/tokens.mjs` or `brand/references/001`, are in that private repository; the reference screenshots stay there because they are other people's work.
 
 ## Reuse
 

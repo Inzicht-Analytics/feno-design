@@ -28,6 +28,7 @@ Edit and delete are icon buttons (`iconbtn`, `iconbtn danger`): a pencil or a bi
 | `radius/button` | 10 px | Buttons, inputs, the farm switch |
 | `radius/pill` | 999 px | The pill bar, chips, badges, segments |
 | `radius/focus` | 6 px | The focus ring |
+| `radius/cell` | 3 px | The square of a tick box |
 
 Icon plates on tiles are circles (`references/003`). The mark's plate is 22 on 100.
 
@@ -42,7 +43,7 @@ Direction B drew crisp lines and no shadows; reference 003 asked for depth, and 
 | Raised | The icon plate on a tile, the weather icon, a crop badge, the Log button | `--raised`: the lit edge and a 2 px shadow, so the plate stands on the tile (`references/003`) |
 | Floating | The pill bar, a chart tooltip, the photo viewer | A deeper shadow (`0 8px 24px shadow`) |
 
-The wallpaper is the mark's leaf, 440 px, at 7 percent of `primary`, fixed top right behind every screen. It is a CSS mask so it takes the theme's colour, and it is hidden in Windows High Contrast.
+The wallpaper is the mark's leaf, 440 px, at a few percent of `primary`, fixed top right behind every screen. It is a CSS mask so it takes the theme's colour, and it is hidden in Windows High Contrast.
 
 ## Layout
 

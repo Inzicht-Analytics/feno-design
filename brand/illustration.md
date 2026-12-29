@@ -6,7 +6,7 @@ Feno draws rather than photographs. Three kinds of drawing, each with one job.
 
 Sixty-odd line icons on a 24 px grid, 2 px stroke, round caps and joins, no fills. With `duo` the closed shapes also get a fill of the same colour, lit from above: a gradient from 42 percent at the top to 12 percent at the foot, so a tile's icon reads as a raised shape at arm's length in the sun rather than a flat wash (decisions, 8 November). The line stays flat and the gradient is the icon's own colour, so every icon still takes its tile's hue. Every icon is paired with visible text; none is an accessible name on its own.
 
-- One icon per kind of entry, the same everywhere (`colour.md`): the leaf is the growth stage, the sprayer the spray, the drop irrigation, the scissors pruning, the bug the pest count, the fig wasp pollination, the basket the harvest, the crate the day's pick, the flask the lab result.
+- One icon per kind of entry, the same everywhere (`colour.md`): the leaf is the growth stage, the sprayer the spray, the drop irrigation, the scissors pruning, the grass orchard work, the bug the pest count, the fig wasp pollination, the basket the harvest, the crate the day's pick, the flask the lab result.
 - The fig and the pomegranate are drawn as the fruit, so a block shows its crop.
 - New icons follow the grid and the stroke. Draw it in the `paths` map, check it on `/brand` → Icons in both weights.
 

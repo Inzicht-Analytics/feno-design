@@ -126,10 +126,24 @@
           }
         },
         {
+          "name": "color/gold/400",
+          "type": "COLOR",
+          "values": {
+            "Value": "#B0862E"
+          }
+        },
+        {
           "name": "color/gold/500",
           "type": "COLOR",
           "values": {
             "Value": "#C8892B"
+          }
+        },
+        {
+          "name": "color/gold/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#986C14"
           }
         },
         {
@@ -392,6 +406,13 @@
           }
         },
         {
+          "name": "color/leaf/550",
+          "type": "COLOR",
+          "values": {
+            "Value": "#005C2E"
+          }
+        },
+        {
           "name": "color/leaf/700",
           "type": "COLOR",
           "values": {
@@ -487,6 +508,34 @@
           "type": "COLOR",
           "values": {
             "Value": "#2E3012"
+          }
+        },
+        {
+          "name": "color/grass/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E9F3D8"
+          }
+        },
+        {
+          "name": "color/grass/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#A6D466"
+          }
+        },
+        {
+          "name": "color/grass/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#4A6E10"
+          }
+        },
+        {
+          "name": "color/grass/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#202E0E"
           }
         },
         {
@@ -641,6 +690,13 @@
           "type": "COLOR",
           "values": {
             "Value": "#F9F7F0"
+          }
+        },
+        {
+          "name": "color/soil/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F9FAF5"
           }
         },
         {
@@ -880,11 +936,11 @@
           "name": "bg",
           "type": "COLOR",
           "values": {
-            "Light": "#ECEDE8",
+            "Light": "#F9FAF5",
             "Dark": "#051F20"
           },
           "alias": {
-            "Light": "color/soil/500",
+            "Light": "color/soil/100",
             "Dark": "color/leaf/962"
           }
         },
@@ -976,11 +1032,11 @@
           "name": "primary",
           "type": "COLOR",
           "values": {
-            "Light": "#187640",
+            "Light": "#005C2E",
             "Dark": "#5FD68B"
           },
           "alias": {
-            "Light": "color/leaf/450",
+            "Light": "color/leaf/550",
             "Dark": "color/leaf/250"
           }
         },
@@ -1273,6 +1329,30 @@
           }
         },
         {
+          "name": "grass",
+          "type": "COLOR",
+          "values": {
+            "Light": "#4A6E10",
+            "Dark": "#A6D466"
+          },
+          "alias": {
+            "Light": "color/grass/700",
+            "Dark": "color/grass/300"
+          }
+        },
+        {
+          "name": "grass-soft",
+          "type": "COLOR",
+          "values": {
+            "Light": "#E9F3D8",
+            "Dark": "#202E0E"
+          },
+          "alias": {
+            "Light": "color/grass/50",
+            "Dark": "color/grass/950"
+          }
+        },
+        {
           "name": "brown",
           "type": "COLOR",
           "values": {
@@ -1372,12 +1452,36 @@
           "name": "bar",
           "type": "COLOR",
           "values": {
-            "Light": "#ECEDE8",
+            "Light": "#F9FAF5",
             "Dark": "#051F20"
           },
           "alias": {
-            "Light": "color/soil/500",
+            "Light": "color/soil/100",
             "Dark": "color/leaf/962"
+          }
+        },
+        {
+          "name": "viz-picked",
+          "type": "COLOR",
+          "values": {
+            "Light": "#187640",
+            "Dark": "#5AA64C"
+          },
+          "alias": {
+            "Light": "color/leaf/450",
+            "Dark": "color/leaf/350"
+          }
+        },
+        {
+          "name": "viz-expected",
+          "type": "COLOR",
+          "values": {
+            "Light": "#B0862E",
+            "Dark": "#986C14"
+          },
+          "alias": {
+            "Light": "color/gold/400",
+            "Dark": "color/gold/600"
           }
         },
         {
@@ -1450,6 +1554,30 @@
           "alias": {
             "Light": "color/water/825",
             "Dark": "color/water/825"
+          }
+        },
+        {
+          "name": "map-outline",
+          "type": "COLOR",
+          "values": {
+            "Light": "#C2410C",
+            "Dark": "#C2410C"
+          },
+          "alias": {
+            "Light": "color/orange/825",
+            "Dark": "color/orange/825"
+          }
+        },
+        {
+          "name": "map-stamp",
+          "type": "COLOR",
+          "values": {
+            "Light": "#2B5F9E",
+            "Dark": "#2B5F9E"
+          },
+          "alias": {
+            "Light": "color/water/700",
+            "Dark": "color/water/700"
           }
         },
         {
@@ -1583,6 +1711,18 @@
             "Light": "color/leaf/150",
             "Dark": "color/leaf/900"
           }
+        },
+        {
+          "name": "primary-fill",
+          "type": "COLOR",
+          "values": {
+            "Light": "#187640",
+            "Dark": "#5FD68B"
+          },
+          "alias": {
+            "Light": "color/leaf/450",
+            "Dark": "color/leaf/250"
+          }
         }
       ]
     },
@@ -1677,10 +1817,108 @@
           }
         },
         {
+          "name": "radius/cell",
+          "type": "FLOAT",
+          "values": {
+            "Value": 3
+          }
+        },
+        {
           "name": "radius/pill",
           "type": "FLOAT",
           "values": {
             "Value": 999
+          }
+        },
+        {
+          "name": "text/hero",
+          "type": "FLOAT",
+          "values": {
+            "Value": 41.6
+          }
+        },
+        {
+          "name": "text/temperature",
+          "type": "FLOAT",
+          "values": {
+            "Value": 38.4
+          }
+        },
+        {
+          "name": "text/h1",
+          "type": "FLOAT",
+          "values": {
+            "Value": 27.2
+          }
+        },
+        {
+          "name": "text/tile",
+          "type": "FLOAT",
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "text/h2",
+          "type": "FLOAT",
+          "values": {
+            "Value": 18.4
+          }
+        },
+        {
+          "name": "text/body",
+          "type": "FLOAT",
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "text/meta",
+          "type": "FLOAT",
+          "values": {
+            "Value": 14.4
+          }
+        },
+        {
+          "name": "text/hint",
+          "type": "FLOAT",
+          "values": {
+            "Value": 14.08
+          }
+        },
+        {
+          "name": "text/eyebrow",
+          "type": "FLOAT",
+          "values": {
+            "Value": 12.48
+          }
+        },
+        {
+          "name": "text/bar",
+          "type": "FLOAT",
+          "values": {
+            "Value": 11.52
+          }
+        },
+        {
+          "name": "weight/regular",
+          "type": "FLOAT",
+          "values": {
+            "Value": 400
+          }
+        },
+        {
+          "name": "weight/semibold",
+          "type": "FLOAT",
+          "values": {
+            "Value": 600
+          }
+        },
+        {
+          "name": "weight/bold",
+          "type": "FLOAT",
+          "values": {
+            "Value": 700
           }
         }
       ]

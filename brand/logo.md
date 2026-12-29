@@ -15,8 +15,8 @@ The explorations stay in `logo/explorations/` as the record of what was consider
 
 ## Colour
 
-- The mark is always on its plate in `primary` (light `#187640`) with the leaf in `white` and the sun in `pom` (dark-theme value `#F0919F`, which is the only pink that reads on the green). It does not change with the theme.
-- The wordmark's letters are `ink` on a light surface and `ink` of the dark theme on a dark one: in the app, `currentColor`. The leaf in the o is always `primary` of the light theme.
+- The mark is always on its plate in `primary-fill` of the light theme (`#187640`; `primary` itself is the deeper `#005C2E`, which the mark does not take) with the leaf in `white` and the sun in `pom` (dark-theme value `#F0919F`, which is the only pink that reads on the green). It does not change with the theme.
+- The wordmark's letters are `ink` on a light surface and `ink` of the dark theme on a dark one: in the app, `currentColor`. The leaf in the o is always the light theme's `primary-fill`.
 - One-colour: `feno-mark-mono.svg` in `ink`, `on-primary` or print black. Never in a tint.
 
 ## Clear space and size

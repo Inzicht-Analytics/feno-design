@@ -6,7 +6,7 @@
 
 ## What Feno is
 
-A season diary for fig and pomegranate growers in the Western Cape, in English and Afrikaans, that works in the orchard without signal. It records growth stages, sprays, fertiliser, irrigation, pruning, pest counts, pollination, harvests and lab results, shows the weather and the heat units, forecasts the harvest, and lets a grower share what they choose with their exporter. It is free to use. It never sells or hands out a grower's data.
+A season diary for fig and pomegranate growers in the Western Cape, in English and Afrikaans, that works in the orchard without signal. It records growth stages, sprays, fertiliser, irrigation, pruning, orchard work, pest counts, pollination, harvests and lab results, shows the weather and the heat units, forecasts the harvest, and lets a grower share what they choose with their exporter. It is free to use. It never sells or hands out a grower's data.
 
 ## The promise
 
